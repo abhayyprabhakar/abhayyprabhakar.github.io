@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Abhay Prabhakar, a Computer Engineering Technology student at Seneca Polytechnic seeking an entry-level IT support or help desk role in the GTA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abhay Prabhakar | Entry-Level IT">
+<meta property="og:description" content="Computer Engineering Technology student seeking an entry-level IT support or help desk role in the GTA. Available from December 21, 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E2233'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23F0974F'%3EAP%3C/text%3E%3C/svg%3E">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Abhay Prabhakar | Entry-Level IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --paper: #EDF1F3;
+  --paper-2: #E0E8EC;
+  --ink: #0E2233;
+  --ink-soft: #46606F;
+  --rule: #A5B8C4;
+  --copper: #A94B14;
+  --copper-ink: #FFFFFF;
+  --led: #E0352B;
+  --glow: #FFFFFF;
+  --glow-a: 70%;
+
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0A1822;
+    --paper-2: #112632;
+    --ink: #E3EDF1;
+    --ink-soft: #94ACBA;
+    --rule: #2D4757;
+    --copper: #F0974F;
+    --copper-ink: #0A1822;
+    --led: #FF5A4D;
+    --glow: #5B8FB0;
+    --glow-a: 16%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0A1822;
+  --paper-2: #112632;
+  --ink: #E3EDF1;
+  --ink-soft: #94ACBA;
+  --rule: #2D4757;
+  --copper: #F0974F;
+  --copper-ink: #0A1822;
+  --led: #FF5A4D;
+  --glow: #5B8FB0;
+  --glow-a: 16%;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin-inline: auto; padding-block: 1.25rem 3rem; }
+
+.mono { font-family: var(--font-mono); }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; justify-content: space-between; align-items: center; padding-bottom: 1rem; min-height: 3.5rem; }
+.top-left { display: flex; align-items: center; min-width: 0; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+
+.btn {
+  font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em;
+  display: inline-block; padding: 0.7rem 1.1rem; border: 2px solid var(--ink); border-radius: 0;
+  background: var(--paper); color: var(--ink); text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--paper-2); }
+.btn.primary, .nav-btn { background: var(--ink); color: var(--paper); }
+.btn.primary:hover, .nav-btn:hover { background: var(--copper); border-color: var(--copper); color: var(--copper-ink); }
+.btn.small { padding: 0.35rem 0.7rem; font-size: 0.8125rem; border-width: 1px; }
+.nav-btn, .back-btn { padding: 0.5rem 0.9rem; font-size: 0.8125rem; }
+.nav-btn[aria-current="page"], .nav-btn[aria-current="page"]:hover { background: transparent; color: var(--ink); border-color: var(--ink); cursor: default; }
+.status-msg { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-soft); min-height: 1.3em; }
+
+.view { animation: view-in 0.25s ease-out; }
+.view:focus { outline: none; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* home sheet */
+.sheet {
+  position: relative; border: 2px solid var(--ink); overflow: hidden;
+  background: var(--paper);
+}
+.hero-body {
+  position: relative; isolation: isolate;
+  min-height: clamp(19rem, calc(100vh - 14rem), 36rem);
+  min-height: clamp(19rem, calc(100svh - 14rem), 36rem);
+  display: flex; align-items: center;
+  padding: clamp(1.5rem, 5vh, 4rem) clamp(1.5rem, 5vw, 4.5rem);
+}
+/* animated network canvas, fades out behind the text */
+.net-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.3) 0%, #000 60%);
+          mask-image: linear-gradient(to right, rgba(0,0,0,0.3) 0%, #000 60%);
+}
+/* soft light glow in the top-right corner */
+.hero-body::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--glow) var(--glow-a), transparent) 0%, transparent 55%);
+}
+.hero-text { max-width: 56rem; flex: 1 1 0; min-width: 0; }
+.eyebrow { margin: 0 0 clamp(0.75rem, 2vh, 1.25rem); font-size: 0.85rem; }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.75rem, min(10vw, 12vh), 6.5rem);
+  line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: anywhere;
+}
+.lead { max-width: 46rem; margin: clamp(1rem, 2.5vh, 1.5rem) 0 clamp(1.25rem, 3.5vh, 2.25rem); font-size: clamp(1rem, min(2vw, 2.6vh), 1.3rem); line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.hero-body .btn { padding: 0.85rem 1.4rem; font-size: 0.95rem; }
+
+.title-block {
+  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px; background: var(--rule); border-top: 2px solid var(--ink);
+}
+.title-block > div { background: var(--paper); padding: 1rem 1.25rem 1.1rem; min-width: 0; }
+.title-block b { display: block; font-weight: 500; font-size: 1.1rem; line-height: 1.35; margin-top: 0.25rem; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) { .view { animation: none; } }
+
+/* sections */
+.sec { margin-top: 0.5rem; }
+.sec-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem;
+  border-top: 2px solid var(--ink); padding-top: 0.75rem;
+}
+h2 {
+  margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; letter-spacing: 0.005em; text-wrap: balance;
+}
+h3 { margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.02; text-wrap: balance; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+li::marker { color: var(--copper); }
+
+/* timeline */
+.tl { margin-top: 1.75rem; display: grid; gap: 0.6rem; }
+.tl-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: center; }
+.tl-name { font-size: 0.9rem; line-height: 1.25; min-width: 0; }
+.tl-name small { display: block; color: var(--ink-soft); font-size: 0.78rem; }
+.track {
+  position: relative; height: 26px; background-color: var(--paper-2);
+  background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 36));
+  border: 1px solid var(--rule);
+}
+.bar { position: absolute; top: 4px; bottom: 4px; background: var(--copper); }
+.bar.study { background: var(--ink); opacity: 0.85; top: 7px; bottom: 7px; }
+.now { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--led); display: none; }
+.axis { position: relative; height: 1.4rem; }
+.axis span { position: absolute; top: 0; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); white-space: nowrap; }
+.axis span:last-child { right: 0; }
+.tl-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.25rem; }
+.tl-key i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; vertical-align: -1px; background: var(--copper); }
+.tl-key i.study { background: var(--ink); opacity: 0.85; }
+.tl-key i.now-k { width: 2px; background: var(--led); margin-right: 0.55rem; height: 0.9rem; }
+
+.jobs { margin-top: 2.25rem; }
+.job {
+  display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 0.75rem 2rem;
+  padding-block: 1.6rem; border-top: 1px solid var(--rule);
+}
+.job-meta { display: grid; gap: 0.2rem; align-content: start; }
+.job-meta .when { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; }
+.job h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.job .org { color: var(--ink-soft); margin: 0.2rem 0 0.9rem; }
+
+/* projects */
+.proj {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem 2.5rem;
+  padding-block: 2rem; border-top: 1px solid var(--rule);
+}
+.projects { margin-top: 2rem; }
+.proj-left { display: grid; gap: 0.75rem; align-content: start; }
+.proj-right { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.proj-right .intro { font-size: 1.08rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips span { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px solid var(--rule); background: var(--paper-2); }
+.proj-wide { grid-column: 1 / -1; }
+
+/* simulation */
+.sim { border: 2px solid var(--ink); background: var(--paper-2); padding: 1.1rem; display: grid; gap: 1rem; min-width: 0; }
+.sim-head { display: grid; gap: 0.35rem; }
+.sim-head h4 { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.sim-head p { font-size: 0.85rem; color: var(--ink-soft); max-width: 46rem; }
+.sim-svg { width: 100%; height: auto; display: block; }
+.sim-svg .ink-fill { fill: var(--ink); }
+.sim-svg .paper-fill { fill: var(--paper-2); }
+.sim-svg .copper-fill { fill: var(--copper); }
+.sim-svg .rule-stroke { stroke: var(--rule); stroke-width: 2; }
+.sim-svg .beam { stroke: var(--copper); stroke-width: 2; stroke-dasharray: 5 5; }
+.sim-svg text { fill: var(--ink-soft); font-family: var(--font-mono); font-size: 13px; }
+.sim-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) 5.5rem; gap: 0.75rem 1rem; align-items: center; }
+.sim-controls label { font-family: var(--font-mono); font-size: 0.85rem; }
+.sim-controls output { font-family: var(--font-mono); font-size: 1rem; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--copper); height: 1.75rem; }
+.sim-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.out-item { background: var(--paper); padding: 0.75rem 0.9rem; display: flex; gap: 0.75rem; align-items: center; min-width: 0; }
+.out-item b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.out-item div > span { font-size: 0.95rem; }
+.led { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--led); opacity: 0.16; }
+.led.on { opacity: 1; box-shadow: 0 0 0 4px color-mix(in srgb, var(--led) 28%, transparent), 0 0 18px var(--led); }
+.buzz { flex: none; width: 28px; height: 28px; color: var(--ink-soft); }
+.buzz.on { color: var(--copper); }
+.buzz .waves { opacity: 0.2; }
+.buzz.on .waves { opacity: 1; }
+.buzz svg { width: 100%; height: 100%; display: block; }
+
+/* skills */
+.skills { margin-top: 1.75rem; display: grid; }
+.skill-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.5rem 2rem; padding-block: 1.1rem; border-top: 1px solid var(--rule); align-items: baseline; }
+.skill-row dt { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1.05; margin: 0; }
+.skill-row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
+.skill-row dd span { font-size: 0.95rem; padding: 0.1rem 0.6rem; border: 1px solid var(--rule); background: var(--paper-2); }
+.skill-row dd span.prep { border-style: dashed; }
+.sub-head { margin-top: 3rem; }
+.course-list { list-style: none; padding: 0; margin: 0; display: grid; }
+.course-list li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.2rem 1.25rem; padding-block: 0.7rem; border-bottom: 1px solid var(--rule); }
+.course-list li:first-child { padding-top: 0; }
+.course-list li:last-child { border-bottom: 0; }
+.course-list span { min-width: 0; }
+.course-list i { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.15rem; }
+@media (max-width: 720px) { .course-list li { grid-template-columns: minmax(0, 1fr); } }
+.badge-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; align-content: start; }
+.badge-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.15rem 1.5rem; padding-block: 0.55rem; border-bottom: 1px solid var(--rule); }
+.badge-list li:first-child { padding-top: 0; }
+.badge-list li:last-child { border-bottom: 0; }
+.badge-list span { min-width: 0; }
+.badge-list time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 1.5rem 3rem; margin-top: 2rem; }
+.contact h3 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.contact .sub { margin-top: 1rem; color: var(--ink-soft); max-width: 28rem; }
+.contact dl { margin: 0; display: grid; }
+.contact .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: center; padding-block: 0.9rem; border-top: 1px solid var(--rule); }
+.contact .row:last-child { border-bottom: 1px solid var(--rule); }
+.contact dt { grid-column: 1 / -1; }
+.contact dd { margin: 0; font-family: var(--font-mono); font-size: 1.02rem; overflow-wrap: anywhere; }
+.contact dd a { text-decoration-color: var(--copper); text-underline-offset: 3px; }
+.contact .copied { margin-top: 0.75rem; }
+
+@media (max-width: 720px) {
+  .title-block { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job, .proj, .skill-row, .contact { grid-template-columns: minmax(0, 1fr); }
+  .job { gap: 0.25rem; }
+  .tl-row { grid-template-columns: minmax(0, 1fr); }
+  .axis-row .tl-spacer { display: none; }
+  .sim-out { grid-template-columns: minmax(0, 1fr); }
+  .sim-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .sim-controls input { grid-column: 1 / -1; grid-row: 2; }
+  .nav-btn, .back-btn { padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+  .main-nav { gap: 0.4rem; }
+  .hero-body { min-height: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="top-left">
+      <span class="label" id="brand">A. Prabhakar / Portfolio</span>
+      <a class="btn back-btn" id="backBtn" href="#home" hidden>&larr; Back</a>
+    </div>
+    <nav class="main-nav" aria-label="Sections">
+      <a class="btn nav-btn" data-view="experience" href="#experience">Experience</a>
+      <a class="btn nav-btn" data-view="projects" href="#projects">Projects</a>
+      <a class="btn nav-btn" data-view="skills" href="#skills">Skills</a>
+      <a class="btn nav-btn" data-view="contact" href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <header class="sheet view" id="view-home">
+    <div class="hero-body">
+      <canvas class="net-canvas" id="netCanvas" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <p class="label eyebrow">Computer Engineering Technology / Seneca Polytechnic</p>
+        <h1>Abhay Prabhakar</h1>
+        <p class="lead">Motivated Computer Engineering Technology student with remote software support experience and a strong foundation in troubleshooting, hardware, networking, Linux and IT systems. Seeking an entry-level IT opportunity to apply my technical and problem-solving skills.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <button class="btn" type="button" id="heroCopy">Copy email</button>
+          <a class="btn" href="Abhay-Prabhakar-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <span class="status-msg" id="heroStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="title-block">
+      <div><span class="label">Seeking</span><b>Entry-Level IT Roles</b></div>
+      <div><span class="label">Based in</span><b>Markham, Ontario</b></div>
+      <div><span class="label">Graduating</span><b>December 2026</b></div>
+      <div><span class="label">Preparing for</span><b>CompTIA Network+</b></div>
+    </div>
+  </header>
+
+  <section class="sec view" id="view-experience" hidden aria-labelledby="h-exp">
+    <div class="sec-head">
+      <h2 id="h-exp">Experience</h2>
+      <span class="label">Jan 2024 to Dec 2026</span>
+    </div>
+
+    <div class="tl" role="img" aria-label="Timeline from January 2024 to December 2026. Study at Seneca Polytechnic throughout. Three work terms at Segal GCSE: February to May 2024, February to September 2025, February to July 2026. One contract at Paymate Software: December 2024 to January 2025. Walmart stock unloader: October 2025 to February 2026. Mary Brown’s Chicken cashier: January 2024 to January 2025.">
+      <div class="tl-row">
+        <div class="tl-name">Seneca Polytechnic<small>Computer Engineering Technology</small></div>
+        <div class="track"><div class="bar study" style="left:0%;width:100%"></div><i class="now"></i></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Segal GCSE<small>Administrative Assistant, 3 terms</small></div>
+        <div class="track">
+          <div class="bar" style="left:calc(1 / 36 * 100%);width:calc(4 / 36 * 100%)"></div>
+          <div class="bar" style="left:calc(13 / 36 * 100%);width:calc(8 / 36 * 100%)"></div>
+          <div class="bar" style="left:calc(25 / 36 * 100%);width:calc(6 / 36 * 100%)"></div>
+          <i class="now"></i>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Paymate Software<small>Support Representative, contract</small></div>
+        <div class="track"><div class="bar" style="left:calc(11 / 36 * 100%);width:calc(2 / 36 * 100%)"></div><i class="now"></i></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Walmart<small>Stock Unloader</small></div>
+        <div class="track"><div class="bar" style="left:calc(21 / 36 * 100%);width:calc(5 / 36 * 100%)"></div><i class="now"></i></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-name">Mary Brown’s Chicken<small>Cashier, Keswick</small></div>
+        <div class="track"><div class="bar" style="left:0%;width:calc(13 / 36 * 100%)"></div><i class="now"></i></div>
+      </div>
+      <div class="tl-row axis-row">
+        <div class="tl-spacer"></div>
+        <div class="axis" aria-hidden="true">
+          <span style="left:0">2024</span>
+          <span style="left:calc(100% / 3)">2025</span>
+          <span style="left:calc(200% / 3)">2026</span>
+          <span>Dec 2026</span>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-spacer"></div>
+        <div class="tl-key label"><span><i class="study"></i>Study</span><span><i></i>Work</span><span id="nowKey" hidden><i class="now-k"></i>Today</span></div>
+      </div>
+    </div>
+
+    <div class="jobs">
+      <article class="job">
+        <div class="job-meta">
+          <span class="when">Dec 2024 to Jan 2025</span>
+          <span class="label">Richmond Hill, Ontario</span>
+        </div>
+        <div>
+          <h3>Software Support Representative</h3>
+          <p class="org">Paymate Software, contract</p>
+          <ul>
+            <li>Supported about 10 to 15 clients per day during year-end, helping them update employee tax-calculation software from the 2024 to the 2025 tax year.</li>
+            <li>Connected to client systems with Quick Assist and AnyDesk to diagnose and fix software bugs on Windows and macOS.</li>
+            <li>Escalated complicated software issues to managers when they needed further support.</li>
+            <li>Communicated clearly with clients to resolve their concerns and keep their software running smoothly.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-meta">
+          <span class="when">Feb to May 2024<br>Feb to Sep 2025<br>Feb to Jul 2026</span>
+          <span class="label">Toronto, Ontario</span>
+        </div>
+        <div>
+          <h3>Administrative Assistant</h3>
+          <p class="org">Segal GCSE, three work terms</p>
+          <ul>
+            <li>Worked in secure Citrix environments and CaseWare databases, keeping data accurate under tight deadlines.</li>
+            <li>Organized and prioritized files by relevance and urgency.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-meta">
+          <span class="when">Oct 2025 to Feb 2026</span>
+        </div>
+        <div>
+          <h3>Stock Unloader</h3>
+          <p class="org">Walmart</p>
+          <ul>
+            <li>Unloaded delivery trucks and handled incoming stock as part of a team.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-meta">
+          <span class="when">Jan 2024 to Jan 2025</span>
+          <span class="label">Keswick, Ontario</span>
+        </div>
+        <div>
+          <h3>Cashier</h3>
+          <p class="org">Mary Brown’s Chicken</p>
+          <ul>
+            <li>Helped customers with orders and questions and processed payments accurately in a fast-paced environment.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec view" id="view-projects" hidden aria-labelledby="h-proj">
+    <div class="sec-head">
+      <h2 id="h-proj">Projects</h2>
+      <span class="label">Software / Hardware / Embedded</span>
+    </div>
+
+    <div class="projects">
+      <article class="proj">
+        <div class="proj-left">
+          <span class="label">Software / C and C++</span>
+          <h3>Database Management System</h3>
+        </div>
+        <div class="proj-right">
+          <p class="intro">A real-time, file-accessing database management system with a login interface, written in C and C++.</p>
+          <ul>
+            <li>Reads and modifies data stored in a CSV file based on user input and requirements.</li>
+            <li>Tested thoroughly for accuracy and reliability, using dynamic memory allocation to manage data efficiently and prevent errors.</li>
+            <li>Checks user input rigorously to protect data integrity and avoid surprises during data handling.</li>
+          </ul>
+          <div class="chips"><span>C / C++</span><span>Software development</span><span>Problem solving</span><span>Dynamic memory allocation</span><span>Troubleshooting</span></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-left">
+          <span class="label">Hardware / Optical sensor / PCB</span>
+          <h3>Anti-Theft System Prototype</h3>
+        </div>
+        <div class="proj-right">
+          <p class="intro">Designed, prototyped and presented an anti-theft system built around an optical sensor.</p>
+          <ul>
+            <li>Built a working prototype on a breadboard, then moved it onto a fully functional printed circuit board, with code to run it efficiently.</li>
+            <li>Gained hands-on practice in hardware troubleshooting and electronic engineering principles, using a LabJack U3.</li>
+          </ul>
+          <div class="chips"><span>Hardware troubleshooting</span><span>Prototyping</span><span>Presentation skills</span></div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-left">
+          <span class="label">Embedded / Raspberry Pi / Python</span>
+          <h3>Adaptive System Prototype</h3>
+        </div>
+        <div class="proj-right">
+          <p class="intro">Designed, prototyped and presented an adaptive system that reads a distance sensor on a Raspberry Pi and keeps the user updated with an LED and a buzzer.</p>
+          <ul>
+            <li>Built the prototype on a breadboard and wrote the Python that runs it continuously.</li>
+            <li>Worked with the Raspberry Pi interface and a GPIO extension board controlled from Python, and applied foundational logic design.</li>
+          </ul>
+          <div class="chips"><span>Python</span><span>Raspberry Pi GPIO</span><span>Hardware troubleshooting</span><span>Prototyping</span><span>Presentation skills</span></div>
+        </div>
+
+        <div class="sim proj-wide" aria-labelledby="sim-h">
+          <div class="sim-head">
+            <h4 id="sim-h">Try the idea</h4>
+            <p>A small model of a distance sensor driving an LED and a buzzer. Drag the slider to move the object. The distances and blink rates are made up for this demo and are not taken from the original project.</p>
+          </div>
+          <svg class="sim-svg" viewBox="0 0 600 130" role="img" aria-label="A distance sensor on the left and an object that moves along a ruler as the slider changes">
+            <line class="rule-stroke" x1="90" y1="100" x2="560" y2="100"></line>
+            <g class="rule-stroke">
+              <line x1="90" y1="95" x2="90" y2="105"></line>
+              <line x1="207.5" y1="95" x2="207.5" y2="105"></line>
+              <line x1="325" y1="95" x2="325" y2="105"></line>
+              <line x1="442.5" y1="95" x2="442.5" y2="105"></line>
+              <line x1="560" y1="95" x2="560" y2="105"></line>
+            </g>
+            <text x="90" y="122" text-anchor="middle">0</text>
+            <text x="207.5" y="122" text-anchor="middle">50</text>
+            <text x="325" y="122" text-anchor="middle">100</text>
+            <text x="442.5" y="122" text-anchor="middle">150</text>
+            <text x="560" y="122" text-anchor="end">200 cm</text>
+            <rect class="ink-fill" x="20" y="34" width="52" height="44" rx="3"></rect>
+            <circle class="paper-fill" cx="38" cy="56" r="9"></circle>
+            <circle class="paper-fill" cx="56" cy="56" r="9"></circle>
+            <line class="beam" id="beam" x1="76" y1="56" x2="300" y2="56"></line>
+            <g id="obj" transform="translate(300 0)"><rect class="copper-fill" x="0" y="30" width="34" height="52" rx="2"></rect></g>
+          </svg>
+          <div class="sim-controls">
+            <label for="dist">Object distance</label>
+            <input type="range" id="dist" min="5" max="200" step="1" value="80">
+            <output id="distOut" for="dist">80 cm</output>
+          </div>
+          <div class="sim-out">
+            <div class="out-item"><span class="led" id="led"></span><div><b>LED</b><span id="ledTxt"></span></div></div>
+            <div class="out-item">
+              <span class="buzz" id="buzz">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"></path>
+                  <g class="waves"><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path></g>
+                </svg>
+              </span>
+              <div><b>Buzzer</b><span id="buzzTxt"></span></div>
+            </div>
+            <div class="out-item"><div><b>State</b><span id="stateTxt"></span></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec view" id="view-skills" hidden aria-labelledby="h-skills">
+    <div class="sec-head">
+      <h2 id="h-skills">Skills</h2>
+      <span class="label">Support / Networking / Code / Hardware</span>
+    </div>
+    <dl class="skills">
+      <div class="skill-row">
+        <dt>Systems and support</dt>
+        <dd><span>Windows</span><span>macOS</span><span>Linux</span><span>Microsoft 365</span><span>Active Directory</span><span>Quick Assist</span><span>AnyDesk</span><span>Microsoft Remote Desktop</span><span>Microsoft Teams</span><span>Citrix</span><span>CaseWare</span><span>VMware</span><span>Virtual machines</span><span>Troubleshooting</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Networking and security</dt>
+        <dd><span>LAN / WAN</span><span>Subnetting</span><span>IP configuration</span><span>DHCP</span><span>DNS</span><span>SOHO networking</span><span>Web servers</span><span>Security groups</span><span>Security policies</span><span class="prep">CompTIA Network+ (in preparation)</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Cloud</dt>
+        <dd><span>Google Cloud fundamentals</span><span>AWS fundamentals</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Programming</dt>
+        <dd><span>C</span><span>C++</span><span>C#</span><span>Python</span><span>HTML</span><span>CSS</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Hardware</dt>
+        <dd><span>Raspberry Pi</span><span>Arduino</span><span>ESP32</span><span>PCB</span><span>Sensors</span><span>LabJack U3 interfacing</span><span>Breadboard prototyping</span><span>Hardware troubleshooting</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Practice</dt>
+        <dd><span>Customer service</span><span>Hardware software integration</span><span>Technical design and documentation</span><span>Problem solving</span><span>Presenting</span></dd>
+      </div>
+    </dl>
+
+    <div class="sec-head sub-head">
+      <h2 id="h-edu">Education and badges</h2>
+      <span class="label">Seneca Polytechnic / Google Cloud / AWS</span>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <div class="job-meta">
+          <span class="when">Jan 2024 to Dec 2026 (expected)</span>
+          <span class="label">Seneca Polytechnic</span>
+        </div>
+        <div>
+          <h3>Computer Engineering Technology</h3>
+          <p class="org">GPA 3.8/4.0 &middot; President’s Honour Award, earned twice with a 4.0 GPA</p>
+          <ul class="course-list">
+            <li><b>Networking</b><span><i>NET455, NET556</i> Hands-on labs setting up DHCP and DNS, building and troubleshooting networks in Cisco Packet Tracer, and routing and switching practice.</span></li>
+            <li><b>Linux and servers</b><span><i>NSP655</i> Configured Linux servers in VMware virtual machines, including network services, users, permissions, security groups, web servers and security policies, with Active Directory labs.</span></li>
+            <li><b>Cyber security</b><span><i>SEC555</i> Used Kali Linux and Wireshark to learn how password cracking, phishing and web server attacks work, so they can be spotted and defended against.</span></li>
+            <li><b>Apple devices</b><span><i>MAC500</i> Set up a full Apple environment with a MacBook and an iPad, including configuration, troubleshooting and data storage.</span></li>
+            <li><b>PC support and cloud</b><span><i>APL355, CLD500</i> CompTIA A+ material on operating systems and troubleshooting, plus cloud fundamentals.</span></li>
+            <li><b>Capstone project</b><span><i>TPJ655</i> Currently building a gesture recognition system as my final capstone project.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job-meta">
+          <span class="label">Certifications and badges</span>
+        </div>
+        <ul class="badge-list">
+          <li><span>Google Cloud Skill Badge: Build a Secure Google Cloud Network (Intermediate)</span><time>Oct 2026</time></li>
+          <li><span>Google Cloud Skill Badge: The Basics of Google Cloud Compute (Introductory)</span><time>Sep 2026</time></li>
+          <li><span>AWS Educate: Getting Started with Compute (Training Badge)</span><time>Mar 2025</time></li>
+          <li><span>CompTIA Network+</span><time>In preparation</time></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec view" id="view-contact" hidden aria-labelledby="h-contact">
+    <div class="sec-head">
+      <h2 id="h-contact">Contact</h2>
+      <span class="label">Open to entry-level IT roles</span>
+    </div>
+    <div class="contact">
+      <div>
+        <h3>Let's talk about IT.</h3>
+        <p class="sub">I graduate from Seneca Polytechnic in December 2026 and am available to start from December 21, 2026, for roles across the GTA. Email is the quickest way to reach me.</p>
+      </div>
+      <div>
+        <dl>
+          <div class="row">
+            <dt class="label">Email</dt>
+            <dd id="emailText"><a href="mailto:abhayprabhakar1905@gmail.com">abhayprabhakar1905@gmail.com</a></dd>
+            <button class="btn small" type="button" data-copy="email">Copy</button>
+          </div>
+          <div class="row">
+            <dt class="label">LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/abhay-prabhakar-7886a1439/" target="_blank" rel="noopener noreferrer">linkedin.com/in/abhay-prabhakar-7886a1439</a></dd>
+            <a class="btn small" href="https://www.linkedin.com/in/abhay-prabhakar-7886a1439/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile in a new tab">Open</a>
+          </div>
+          <div class="row">
+            <dt class="label">GitHub</dt>
+            <dd><a href="https://github.com/abhayyprabhakar" target="_blank" rel="noopener noreferrer">github.com/abhayyprabhakar</a></dd>
+            <a class="btn small" href="https://github.com/abhayyprabhakar" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile in a new tab">Open</a>
+          </div>
+          <div class="row">
+            <dt class="label">Resume</dt>
+            <dd><a href="Abhay-Prabhakar-Resume.pdf" target="_blank" rel="noopener">Abhay-Prabhakar-Resume.pdf</a></dd>
+            <a class="btn small" href="Abhay-Prabhakar-Resume.pdf" target="_blank" rel="noopener" aria-label="Open resume PDF in a new tab">Open</a>
+          </div>
+          <div class="row">
+            <dt class="label">Location</dt>
+            <dd>Markham, Ontario</dd>
+          </div>
+        </dl>
+        <p class="status-msg copied" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var EMAIL = 'abhayprabhakar1905@gmail.com';
+  var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- copy helpers ---------- */
+  function selectNode(el) {
+    try {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+  function copy(text, el, statusEl, okMsg) {
+    var fallback = function () {
+      if (el) selectNode(el);
+      statusEl.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.';
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { statusEl.textContent = okMsg; }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+  var heroStatus = document.getElementById('heroStatus');
+  var copyStatus = document.getElementById('copyStatus');
+  document.getElementById('heroCopy').addEventListener('click', function () {
+    copy(EMAIL, document.getElementById('emailText'), heroStatus, 'Email copied.');
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copy(EMAIL, document.getElementById('emailText'), copyStatus, 'Email copied.');
+    });
+  });
+
+  /* ---------- timeline: today marker (months since Jan 2024, 36-month span) ---------- */
+  (function () {
+    var n = new Date();
+    var m = (n.getFullYear() - 2024) * 12 + n.getMonth() + (n.getDate() - 1) / 31;
+    if (m < 0 || m > 36) return;
+    document.querySelectorAll('.now').forEach(function (i) { i.style.left = (m / 36 * 100) + '%'; i.style.display = 'block'; });
+    document.getElementById('nowKey').hidden = false;
+  })();
+
+  /* ---------- distance sensor model ---------- */
+  (function () {
+    var slider = document.getElementById('dist');
+    var out = document.getElementById('distOut');
+    var led = document.getElementById('led');
+    var buzz = document.getElementById('buzz');
+    var ledTxt = document.getElementById('ledTxt');
+    var buzzTxt = document.getElementById('buzzTxt');
+    var stateTxt = document.getElementById('stateTxt');
+    var obj = document.getElementById('obj');
+    var beam = document.getElementById('beam');
+    var timer = 0, on = false;
+
+    function model(d) {
+      if (d <= 20) return { mode: 'solid', state: 'Too close', buzz: true };
+      if (d <= 150) {
+        var interval = Math.round(120 + (d - 20) / 130 * 880);
+        return { mode: 'blink', interval: interval, state: d <= 60 ? 'Close' : 'Approaching', buzz: d <= 60 };
+      }
+      return { mode: 'off', state: 'Clear', buzz: false };
+    }
+    function setLed(v, level) {
+      led.classList.toggle('on', v);
+      led.style.opacity = level === undefined ? '' : String(level);
+    }
+    function setBuzz(v) { buzz.classList.toggle('on', v); }
+
+    function tick() {
+      clearTimeout(timer);
+      if (!slider.offsetParent) { timer = setTimeout(tick, 400); return; }
+      var d = +slider.value, m = model(d);
+      if (m.mode === 'solid') { setLed(true); setBuzz(true); return; }
+      if (m.mode === 'off') { setLed(false); setBuzz(false); return; }
+      if (reduceMq.matches) {
+        setLed(false, Math.max(0.3, 1 - (d - 20) / 130)); setBuzz(m.buzz); return;
+      }
+      on = !on;
+      setLed(on); setBuzz(on && m.buzz);
+      timer = setTimeout(tick, m.interval);
+    }
+    function render() {
+      var d = +slider.value, m = model(d);
+      var x = 90 + d / 200 * 470;
+      obj.setAttribute('transform', 'translate(' + (x - 34) + ' 0)');
+      beam.setAttribute('x2', String(x - 34));
+      out.textContent = d + ' cm';
+      slider.setAttribute('aria-valuetext', d + ' centimetres, ' + m.state);
+      stateTxt.textContent = m.state;
+      if (m.mode === 'solid') { ledTxt.textContent = 'On, steady'; buzzTxt.textContent = 'On, continuous'; }
+      else if (m.mode === 'off') { ledTxt.textContent = 'Off'; buzzTxt.textContent = 'Off'; }
+      else {
+        ledTxt.textContent = reduceMq.matches ? 'Brighter as it gets closer' : 'Blinking every ' + m.interval + ' ms';
+        buzzTxt.textContent = m.buzz ? (reduceMq.matches ? 'On' : 'Beeping with the LED') : 'Off';
+      }
+      tick();
+    }
+    slider.addEventListener('input', render);
+    reduceMq.addEventListener && reduceMq.addEventListener('change', render);
+    render();
+  })();
+
+  /* ---------- hero network animation ---------- */
+  (function () {
+    var cv = document.getElementById('netCanvas');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var hero = cv.parentNode;
+    var W = 0, H = 0, nodes = [], packets = [], last = 0, nextSpawn = 800;
+    var mouse = { x: -999, y: -999 };
+    var LINK = 150, MLINK = 170;
+    var INK = '18,50,79', COPPER = '169,75,20';
+
+    function rgbOf(name, fallback) {
+      var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      var m = /^#([0-9a-f]{6})$/i.exec(v);
+      if (!m) return fallback;
+      var n = parseInt(m[1], 16);
+      return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+    }
+    function readColors() { INK = rgbOf('--ink', INK); COPPER = rgbOf('--copper', COPPER); }
+    readColors();
+
+    function size() {
+      var r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(18, Math.min(70, Math.round(W * H / 15000)));
+      while (nodes.length < n) nodes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+        r: 1.6 + Math.random() * 1.6
+      });
+      nodes.length = n;
+    }
+
+    function step(dt) {
+      var k = dt / 16.7;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        n.x += n.vx * k; n.y += n.vy * k;
+        if (n.x < -10) n.x = W + 10; else if (n.x > W + 10) n.x = -10;
+        if (n.y < -10) n.y = H + 10; else if (n.y > H + 10) n.y = -10;
+      }
+      nextSpawn -= dt;
+      if (nextSpawn <= 0) {
+        nextSpawn = 900 + Math.random() * 900;
+        if (packets.length < 4) spawnPacket();
+      }
+      for (var p = packets.length - 1; p >= 0; p--) {
+        var q = packets[p];
+        q.t += dt / q.dur;
+        var dx = nodes[q.a].x - nodes[q.b].x, dy = nodes[q.a].y - nodes[q.b].y;
+        if (q.t >= 1 || dx * dx + dy * dy > LINK * LINK * 1.2) packets.splice(p, 1);
+      }
+    }
+
+    function spawnPacket() {
+      var a = Math.floor(Math.random() * nodes.length), near = [];
+      for (var j = 0; j < nodes.length; j++) {
+        if (j === a) continue;
+        var dx = nodes[a].x - nodes[j].x, dy = nodes[a].y - nodes[j].y;
+        if (dx * dx + dy * dy < LINK * LINK * 0.8) near.push(j);
+      }
+      if (near.length) packets.push({ a: a, b: near[Math.floor(Math.random() * near.length)], t: 0, dur: 900 + Math.random() * 500 });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      var i, j, d, dx, dy;
+      for (i = 0; i < nodes.length; i++) {
+        for (j = i + 1; j < nodes.length; j++) {
+          dx = nodes[i].x - nodes[j].x; dy = nodes[i].y - nodes[j].y;
+          d = Math.sqrt(dx * dx + dy * dy);
+          if (d < LINK) {
+            ctx.strokeStyle = 'rgba(' + INK + ',' + ((1 - d / LINK) * 0.32).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+      }
+      for (i = 0; i < nodes.length; i++) {
+        dx = nodes[i].x - mouse.x; dy = nodes[i].y - mouse.y;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < MLINK) {
+          ctx.strokeStyle = 'rgba(' + COPPER + ',' + ((1 - d / MLINK) * 0.45).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + INK + ',0.45)';
+      for (i = 0; i < nodes.length; i++) {
+        ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r, 0, 6.2832); ctx.fill();
+      }
+      for (i = 0; i < packets.length; i++) {
+        var p = packets[i], a = nodes[p.a], b = nodes[p.b];
+        var x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+        var fade = Math.sin(Math.PI * p.t);
+        ctx.fillStyle = 'rgba(' + COPPER + ',' + (0.16 * fade).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, 8, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + COPPER + ',' + (0.9 * fade).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.2832); ctx.fill();
+      }
+    }
+
+    function frame(ts) {
+      requestAnimationFrame(frame);
+      var dt = Math.min(ts - last, 50); last = ts;
+      if (document.hidden || !cv.offsetParent) return;
+      if (!W) size();
+      step(dt); draw();
+    }
+
+    var STATIC = reduceMq.matches;
+    function recolor() { readColors(); if (STATIC && W) draw(); }
+    if (window.matchMedia) {
+      var dm = window.matchMedia('(prefers-color-scheme: dark)');
+      if (dm.addEventListener) dm.addEventListener('change', recolor);
+    }
+    new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+
+    if (reduceMq.matches) {
+      /* static frame only, no motion */
+      var paint = function () { size(); if (W) draw(); };
+      window.addEventListener('resize', paint);
+      window.addEventListener('hashchange', function () { setTimeout(paint, 0); });
+      paint();
+    } else {
+      if (window.ResizeObserver) new ResizeObserver(size).observe(hero);
+      else window.addEventListener('resize', size);
+      size();
+      requestAnimationFrame(function (t) { last = t; frame(t); });
+    }
+  })();
+
+  /* ---------- one view at a time ---------- */
+  (function () {
+    var VIEWS = ['home', 'experience', 'projects', 'skills', 'contact'];
+    var navBtns = [].slice.call(document.querySelectorAll('.nav-btn'));
+    var back = document.getElementById('backBtn');
+    var brand = document.getElementById('brand');
+    var first = true;
+    function route() {
+      var h = (location.hash || '').replace(/^#/, '');
+      if (VIEWS.indexOf(h) < 0) h = 'home';
+      VIEWS.forEach(function (v) {
+        var el = document.getElementById('view-' + v);
+        if (el) el.hidden = (v !== h);
+      });
+      navBtns.forEach(function (a) {
+        if (a.getAttribute('data-view') === h) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      back.hidden = (h === 'home');
+      brand.hidden = (h !== 'home');
+      window.scrollTo(0, 0);
+      if (!first) {
+        var t = document.getElementById('view-' + h);
+        t.setAttribute('tabindex', '-1');
+        try { t.focus({ preventScroll: true }); } catch (e) {}
+      }
+      first = false;
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+})();
+</script>
+</body>
+</html>
